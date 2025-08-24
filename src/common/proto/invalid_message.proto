@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package common;
+
+import "google/protobuf/timestamp.proto";
+
+// Represents a single row of data that failed validation
+message InvalidMessage {
+  string id = 1;
+  string original_id = 2; // ID of the original InjectionMessage
+  string source_id = 3;
+  string job_id = 4;
+  string batch_id = 5;
+  int32 row_number = 6;
+  map<string, string> data_string = 7; // Original row data (stored as strings for simplicity)
+  repeated string headers = 8;
+  string source_file = 9;
+  string error = 10; // Detailed error message
+  google.protobuf.Timestamp validated_at = 11; // When validation occurred
+}

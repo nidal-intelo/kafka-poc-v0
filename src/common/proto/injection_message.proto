@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package common;
+
+import "google/protobuf/timestamp.proto";
+
+// Represents a single row of data injected into the pipeline
+message InjectionMessage {
+  string id = 1; // Unique ID for this message (row)
+  string source_id = 2; // The ID of the SourceDefinition used for this upload
+  string job_id = 3; // ID of the overall upload job
+  string batch_id = 4; // ID of the batch (could be same as jobId or fileId)
+  int32 row_number = 5; // 1-based index of the row in the original file
+  map<string, string> data_string = 6; // Key-value pairs for string data
+  map<string, int32> data_int32 = 7; // Key-value pairs for int32 data
+  map<string, float> data_float = 8; // Key-value pairs for float data
+  map<string, bool> data_bool = 9; // Key-value pairs for boolean data
+  repeated string headers = 10; // Original headers of the CSV or field names from JSON
+  string source_file = 11; // Name of the original uploaded file
+  google.protobuf.Timestamp timestamp = 12; // When the message was created
+}

@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package common;
+
+import "google/protobuf/timestamp.proto";
+
+// Represents a single row of data that has successfully passed validation
+message ValidatedMessage {
+  string id = 1; // Unique ID for this validated message
+  string original_id = 2; // ID of the original InjectionMessage
+  string source_id = 3;
+  string job_id = 4;
+  string batch_id = 5;
+  int32 row_number = 6;
+  map<string, string> data_string = 7; // Key-value pairs for string data
+  map<string, int32> data_int32 = 8; // Key-value pairs for int32 data
+  map<string, float> data_float = 9; // Key-value pairs for float data
+  map<string, bool> data_bool = 10; // Key-value pairs for boolean data
+  repeated string headers = 11;
+  string source_file = 12;
+  google.protobuf.Timestamp validated_at = 13; // When the message was validated
+}
